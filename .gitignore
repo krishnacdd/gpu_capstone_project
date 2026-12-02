@@ -1,0 +1,10 @@
+# Compiled build artifacts
+bin/*.o
+bin/cuda_batch_imgproc
+bin/generate_test_images
+*.o
+
+# Editor / OS temporary files
+.DS_Store
+*.swp
+*~

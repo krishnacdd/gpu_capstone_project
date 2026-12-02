@@ -1,0 +1,40 @@
+============================================================
+GPU Device        : NVIDIA GeForce RTX 4050 Laptop GPU
+Compute Capability: 8.9 (20 SMs, 5822 MB VRAM)
+CUDA Runtime      : 12.4
+Filter Kernel     : laplacian_3x3 (3x3)
+CUDA Streams      : 4
+Timed Iterations  : 3
+============================================================
+
+Per-Image Benchmark Results (16 images, 32.95 MPixels total):
+Image                                    Size   CPU(ms)     Naive     Tiled   Streams       NPP  Speedup
+---------------------------------------------------------------------------------------------------------
+img_01_mandelbrot_1024x1024.png     1024x1024     16.39      0.50      0.49      0.14      0.49   116.19x
+img_02_mandelbrot_1280x720.png       1280x720     14.80      0.40      0.41      0.12      0.38   119.41x
+img_03_mandelbrot_1920x1080.png     1920x1080     33.05      0.81      0.77      0.28      0.72   118.51x
+img_04_mandelbrot_2048x2048.png     2048x2048     65.03      1.49      1.18      0.56      1.03   115.28x
+img_05_zoneplate_1024x1024.png      1024x1024     26.82      0.48      0.50      0.14      0.45   190.20x
+img_06_zoneplate_1280x720.png        1280x720     24.10      0.36      0.36      0.12      0.33   194.47x
+img_07_zoneplate_1920x1080.png      1920x1080     53.76      0.65      0.65      0.28      0.57   192.79x
+img_08_zoneplate_2048x2048.png      2048x2048     97.52      1.15      1.17      0.56      1.01   172.89x
+img_09_geometric_1024x1024.png      1024x1024     15.92      0.41      0.40      0.14      0.38   112.87x
+img_10_geometric_1280x720.png        1280x720     14.18      0.35      0.36      0.12      0.33   114.39x
+img_11_geometric_1920x1080.png      1920x1080     40.66      0.65      0.66      0.28      0.59   145.81x
+img_12_geometric_2048x2048.png      2048x2048     62.29      1.16      1.16      0.56      1.04   110.43x
+img_13_noisy_terrain_1024x1024.png  1024x1024     24.30      0.40      0.40      0.14      0.37   172.30x
+img_14_noisy_terrain_1280x720.png    1280x720     21.31      0.36      0.35      0.12      0.33   171.93x
+img_15_noisy_terrain_1920x1080.png  1920x1080     47.55      0.66      0.64      0.28      0.58   170.51x
+img_16_noisy_terrain_2048x2048.png  2048x2048     96.86      1.14      1.18      0.56      1.01   171.71x
+---------------------------------------------------------------------------------------------------------
+TOTAL / BATCH WALL TIME (ms)                     654.54     10.96     10.70      4.43      9.60
+
+Speedup Summary vs Single-Threaded CPU:
+  CUDA Naive (Global Mem) : 59.73x
+  CUDA Tiled (Shared Mem) : 61.20x
+  CUDA Multi-Stream Batch : 147.70x (7435.62 MPixels/s)
+  NVIDIA NPP FilterBorder : 68.16x
+
+Correctness Verification (Mean Absolute Error vs CPU):
+  Avg Tiled MAE : 0.00000 gray levels
+  Avg NPP MAE   : 0.00000 gray levels

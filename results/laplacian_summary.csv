@@ -1,0 +1,2 @@
+gpu_device,compute_capability,sm_count,vram_mb,filter,num_images,total_megapixels,num_streams,total_cpu_ms,total_naive_ms,total_tiled_ms,batch_streams_ms,total_npp_ms,speedup_tiled_vs_cpu,speedup_streams_vs_cpu,speedup_npp_vs_cpu,streams_mpix_per_sec,avg_tiled_mae,avg_npp_mae
+"NVIDIA GeForce RTX 4050 Laptop GPU",8.9,20,5821.8125,laplacian_3x3,16,32.9523,4,654.5436,10.9592,10.6955,4.4317,9.6025,61.1981,147.6963,68.1638,7435.6199,0.0000,0.0000
